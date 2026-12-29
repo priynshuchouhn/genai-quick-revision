@@ -1,6 +1,6 @@
 # GenAI Quick Revision
 
-> Interactive GenAI revision: 35 topics on LLMs, prompting, RAG, agents, LangChain, MCP and Spring AI, 30 design problems, 175 interview questions and quizzes.
+> Interactive GenAI revision: 43 topics on LLMs, prompting, RAG, agents, LangChain, MCP and Spring AI, 30 design problems, 213 interview questions and quizzes.
 
 - URL: https://priynshuchouhn.github.io/genai-quick-revision/
 - Author: Priyanshu Chouhan
@@ -12,12 +12,16 @@
 - [How an LLM Works](https://priynshuchouhn.github.io/genai-quick-revision/#llm): Text goes in, one token comes out, and it repeats until done.
 - [Tokens & Context Window](https://priynshuchouhn.github.io/genai-quick-revision/#tokens): What you pay for, and how much the model can see at once.
 - [Temperature, Top-p & Hallucinations](https://priynshuchouhn.github.io/genai-quick-revision/#sampling): How the next word is chosen, and why a confident answer can be wrong.
+- [Inside Inference: KV Cache & Speed](https://priynshuchouhn.github.io/genai-quick-revision/#inference): Why the first word is slow, why memory fills up, and the tricks that make answers cheaper.
+- [Image Models & Diffusion](https://priynshuchouhn.github.io/genai-quick-revision/#diffusion): Start with noise and clean it step by step until a picture appears.
 - [Prompt Basics](https://priynshuchouhn.github.io/genai-quick-revision/#prompting): Say who, what, with which facts, within which limits, in which shape.
 - [Reasoning Techniques](https://priynshuchouhn.github.io/genai-quick-revision/#techniques): Ways to get a better answer when one straight question is not enough.
 - [Structured Output & Tool Calling](https://priynshuchouhn.github.io/genai-quick-revision/#structured): Turn free text into data your code can trust, and let the model ask for actions.
 - [Conversation & Context](https://priynshuchouhn.github.io/genai-quick-revision/#context): The model forgets everything. Your app decides what to remind it of.
 - [Prompts in Production](https://priynshuchouhn.github.io/genai-quick-revision/#promptops): Treat a prompt like code: version it, test it, watch it, roll it back.
+- [Metrics & Benchmarks](https://priynshuchouhn.github.io/genai-quick-revision/#metrics): Perplexity, BLEU, ROUGE and public scores: what each one tells you, and what it hides.
 - [Cost, Speed & Reliability](https://priynshuchouhn.github.io/genai-quick-revision/#ops): The model is slow, costly and sometimes down. Design for all three.
+- [Serving Your Own Model](https://priynshuchouhn.github.io/genai-quick-revision/#serving): When to run a model yourself, how much GPU it needs, and what to watch.
 - [Prompt, RAG or Fine-tune?](https://priynshuchouhn.github.io/genai-quick-revision/#finetune): Three ways to make a model fit your problem, and which to try first.
 - [Embeddings](https://priynshuchouhn.github.io/genai-quick-revision/#embeddings): Turn meaning into numbers, so similar things sit close together.
 - [Measuring Similarity](https://priynshuchouhn.github.io/genai-quick-revision/#similarity): Four ways to say how close two vectors are.
@@ -27,25 +31,30 @@
 - [Parsing & Chunking](https://priynshuchouhn.github.io/genai-quick-revision/#chunking): Bad pieces in, bad answers out. The dull step that decides quality.
 - [Smarter Retrieval](https://priynshuchouhn.github.io/genai-quick-revision/#retrieval): Users ask badly. Fix the question before you search.
 - [RAG Architectures](https://priynshuchouhn.github.io/genai-quick-revision/#ragarch): What to use when one search is not enough.
+- [GraphRAG](https://priynshuchouhn.github.io/genai-quick-revision/#graphrag): Turn documents into a map of things and links, for questions that no single chunk answers.
 - [Evaluating RAG](https://priynshuchouhn.github.io/genai-quick-revision/#rageval): Score the search and the answer apart, or you will fix the wrong one.
 - [RAG in Production](https://priynshuchouhn.github.io/genai-quick-revision/#ragprod): Tenants, rights, updates, caching and what to watch.
 - [AI Agents](https://priynshuchouhn.github.io/genai-quick-revision/#agents): A model in a loop with tools, working towards a goal.
 - [Planning & Reasoning](https://priynshuchouhn.github.io/genai-quick-revision/#planning): How an agent decides what to do next, and what it does when things fail.
 - [Agent Memory & Tool Choice](https://priynshuchouhn.github.io/genai-quick-revision/#agentmem): What to keep, where to keep it, and how to pick from many tools.
 - [Multi-Agent Systems](https://priynshuchouhn.github.io/genai-quick-revision/#multiagent): Several specialists. More power, more cost, more ways to break.
+- [Testing Agents](https://priynshuchouhn.github.io/genai-quick-revision/#agenteval): Check the result, the path and the rights, many times, before and after release.
 - [LangChain](https://priynshuchouhn.github.io/genai-quick-revision/#langchain): Ready building blocks for models, tools and agents, in Python and JavaScript.
 - [LangChain: Pipes & Retrievers](https://priynshuchouhn.github.io/genai-quick-revision/#lcel): Join steps with a pipe, and get batch, stream and async for free.
 - [LangGraph Basics](https://priynshuchouhn.github.io/genai-quick-revision/#langgraph): Draw your agent as a graph: boxes do work, arrows decide, state travels.
 - [LangGraph: Memory & Pauses](https://priynshuchouhn.github.io/genai-quick-revision/#durable): Save every step, wait for a person, continue after a crash.
+- [LlamaIndex](https://priynshuchouhn.github.io/genai-quick-revision/#llamaindex): A Python toolkit whose strength is getting your documents to the model.
 - [MCP Fundamentals](https://priynshuchouhn.github.io/genai-quick-revision/#mcp): One standard plug between AI apps and tools, in place of one adapter per pair.
 - [Building & Securing MCP Servers](https://priynshuchouhn.github.io/genai-quick-revision/#mcpserver): Few, clear tools, small rights, and no blind trust.
 - [Spring AI Basics](https://priynshuchouhn.github.io/genai-quick-revision/#springai): Models as Spring beans, with one fluent client for all providers.
 - [Spring AI: Tools, Memory, RAG](https://priynshuchouhn.github.io/genai-quick-revision/#springrag): The three features most real projects need.
 - [Security & Guardrails](https://priynshuchouhn.github.io/genai-quick-revision/#security): The model will be fooled one day. Build so that it does little harm.
+- [AI Rules & Responsible AI](https://priynshuchouhn.github.io/genai-quick-revision/#regulation): What the EU and India ask for, and what an engineer should build because of it.
 - [Design a GenAI System](https://priynshuchouhn.github.io/genai-quick-revision/#playbook): One picture and one order of steps for every design question.
 
 ## Related pages
 
+- [Java Quick Revision](https://priynshuchouhn.github.io/java-quick-revision/): Java interview revision guide with collections, streams, multithreading, JVM, flashcards and a quiz.
 - [LLD Quick Revision](https://priynshuchouhn.github.io/lld-quick-revision/): Low-level design revision guide with worked Java designs, design patterns, flashcards and a quiz.
 - [HLD Quick Revision](https://priynshuchouhn.github.io/hld-quick-revision/): System design revision guide with design problems, interview questions, flashcards and a quiz.
 - [Spring Boot Quick Revision](https://priynshuchouhn.github.io/spring-boot-quick-revision/): Spring Boot revision guide with annotations, interview questions, flashcards and a quiz.
