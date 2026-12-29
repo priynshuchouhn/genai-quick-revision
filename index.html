@@ -2519,6 +2519,15 @@ const PROBLEMS = [
   trap: "Buying a faster vector database when search takes 40 ms.", use: ["ops", "ragprod"] }
 ];
 
+// Quiz questions for topics without a word list: { topic id: [[question, right answer, wrong, wrong, wrong]] }.
+const QUIZ = {
+serving: [["Which is a good reason to run a model yourself?", "Strict data rules", "A small app with few users", "You want to start in minutes", "You have nobody to run servers"],
+  ["How much memory do the weights of an 8B model need in 16 bits?", "16 GB", "8 GB", "128 GB", "4 GB"],
+  ["What should you scale on?", "Queue length", "GPU percent", "Disk space", "Number of models"],
+  ["Many users on your own GPUs. Which tool fits?", "vLLM", "Ollama", "A plain Python loop", "A notebook"],
+  ["The server runs out of memory under load. What helps?", "A shorter context or fewer parallel requests", "Longer answers", "A higher temperature", "A bigger number format"]],
+};
+
 // ---------- helpers ----------
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2570,8 +2579,9 @@ T.forEach(t => t.s.forEach((sec, si) => sec.b.forEach(b => {
 // the "playbook" topic also covers the design problems
 const PT = T.find(t => t.id === "playbook").i;
 PROBLEMS.forEach((p, n) => { p.n = n + 1; add({ ti: PT, kind: "prob", cue: plain(p.hard), right: p.t, front: p.t, back: plain(p.hard), k: "Which design problem is this?" }); });
+T.forEach(t => (QUIZ[t.id] || []).forEach(([ask, right, ...wrong]) => add({ ti: t.i, kind: "mcq", cue: plain(ask), right: plain(right), wrong: wrong.map(plain), k: "Pick the best answer" })));
 const inTopic = (it, ti) => it.ti === ti;
-const count = ti => ITEMS.filter(it => inTopic(it, ti)).length;
+const count = ti => ITEMS.filter(it => it.kind !== "mcq" && inTopic(it, ti)).length;
 function qaList(rows, openQ) {
   const w = el("div", "qas");
   rows.forEach(([ask, ans], i) => { const d = el("details", "qa", `<summary><span>${md(ask)}</span></summary><p>${md(ans)}</p>`); d.open = i === openQ; w.append(d); });
@@ -2853,6 +2863,7 @@ function startGame() {
   ask();
 }
 function options(it) {
+  if (it.wrong) return shuffle([it.right, ...it.wrong]);
   const same = k => k.toLowerCase() === it.right.toLowerCase();
   const uniq = list => [...new Set(list.map(x => x.right))].filter(k => !same(k));
   let near = uniq(ITEMS.filter(x => x.kind === it.kind && x.ti === it.ti));
@@ -2893,7 +2904,7 @@ $("#play").onclick = openGame; $("#g-close").onclick = () => game.close();
 // ---------- flashcards ----------
 let C = null;
 function startCards() {
-  const list = shuffle(poolFor(+cTopic.value));
+  const list = shuffle(poolFor(+cTopic.value).filter(it => it.kind !== "mcq"));
   C = { queue: list, total: list.length, known: 0, busy: false }; showCard();
 }
 function showCard() {
